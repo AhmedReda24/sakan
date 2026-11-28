@@ -1,0 +1,221 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root {
+    /* Colors from Figma Design System */
+    --background: #FAFAF5;
+    --foreground: #193D34;
+    --card: #FFFFFF;
+    --card-foreground: #193D34;
+    --popover: #FFFFFF;
+    --popover-foreground: #193D34;
+    --primary: #214F40;
+    --primary-foreground: #FFFFFF;
+    --secondary: #D9EDAB;
+    --secondary-foreground: #193D34;
+    --muted: #F0F2E9;
+    --muted-foreground: #68766F;
+    --accent: #EAF0DF;
+    --accent-foreground: #214F40;
+    --destructive: #B42318;
+    --destructive-foreground: #FFFFFF;
+    --border: #DFE5DA;
+    --input: #DFE5DA;
+    --ring: #214F40;
+    --radius: 0.75rem;
+}
+
+
+/* ===== Forest Night Dark Mode ===== */
+
+html.dark {
+    --background: #0B1612;
+    --foreground: #F3F6F1;
+    --card: #12231D;
+    --card-foreground: #F3F6F1;
+    --popover: #12231D;
+    --popover-foreground: #F3F6F1;
+    --primary: #214F40;
+    --primary-foreground: #FFFFFF;
+    --secondary: #D9EDAB;
+    --secondary-foreground: #0B1612;
+    --muted: #162B23;
+    --muted-foreground: #9DB0A7;
+    --accent: #182E26;
+    --accent-foreground: #D9EDAB;
+    --border: #1F382F;
+    --input: #1F382F;
+    --ring: #D9EDAB;
+    color-scheme: dark;
+}
+
+@layer base {
+    body {
+        background-color: var(--background);
+        color: var(--foreground);
+        font-family: 'Inter', 'Cairo', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+}
+
+
+/* Global Forest Night Theme Overrides */
+
+html.dark .bg-\[\#FAFAF5\] {
+    background-color: #0B1612 !important;
+}
+
+html.dark .bg-white,
+html.dark .bg-white\/95,
+html.dark .bg-white\/90,
+html.dark .bg-white\/85,
+html.dark .bg-white\/70,
+html.dark .bg-white\/60 {
+    background-color: rgba(18, 35, 29, 0.92) !important;
+}
+
+html.dark .bg-\[\#EAF0DF\],
+html.dark .bg-\[\#EEF2E6\],
+html.dark .bg-\[\#F3EFEA\] {
+    background-color: #162B23 !important;
+}
+
+html.dark .border-\[\#DFE5DA\],
+html.dark .border-\[\#DFE5DA\]\/80,
+html.dark .border-\[\#DFE5DA\]\/70 {
+    border-color: #1F382F !important;
+}
+
+html.dark .text-\[\#193D34\] {
+    color: #F3F6F1 !important;
+}
+
+html.dark .text-\[\#68766F\] {
+    color: #9DB0A7 !important;
+}
+
+html.dark .text-\[\#214F40\] {
+    color: #D9EDAB !important;
+}
+
+html.dark .from-\[\#FAFAF5\] {
+    --tw-gradient-from: #0B1612 var(--tw-gradient-from-position) !important;
+}
+
+
+/* الحفاظ على النص الغامق فوق الخلفية الليموني الفاتحة */
+
+html.dark .bg-\[\#D9EDAB\],
+html.dark .bg-\[\#D9EDAB\].text-\[\#193D34\],
+html.dark .bg-\[\#D9EDAB\].text-\[\#214F40\],
+html.dark .bg-\[\#D9EDAB\] * {
+    color: #193D34 !important;
+}
+
+
+/* 1. إصلاح زرار الوضع الليلي والـ Hover في الـ Navbar */
+
+html.dark .bg-white\/80 {
+    background-color: rgba(18, 35, 29, 0.92) !important;
+}
+
+html.dark .hover\:bg-\[\#EAF0DF\]:hover,
+html.dark .hover\:bg-\[\#EAF0DF\]\/70:hover,
+html.dark .hover\:bg-\[\#EAF0DF\]\/60:hover {
+    background-color: #1F3B31 !important;
+    color: #D9EDAB !important;
+}
+
+
+/* 2. إصلاح كارت البروفيل وأي خلفيات Gradient فاتحة */
+
+html.dark .bg-\[\#F0F2E9\],
+html.dark .bg-\[\#F5F7F0\],
+html.dark .bg-\[\#F4F7EE\],
+html.dark .bg-\[\#F8FAF5\] {
+    background-color: #12231D !important;
+}
+
+html.dark .from-\[\#EAF0DF\],
+html.dark .from-\[\#F0F2E9\],
+html.dark .from-white {
+    background-image: linear-gradient(135deg, #12231D 0%, #162B23 55%, #1A332A 100%) !important;
+}
+
+
+/* Custom Shadows from Figma */
+
+.shadow-sakan-md {
+    box-shadow: 0 4px 12px rgba(25, 61, 52, 0.08);
+}
+
+.shadow-sakan-lg {
+    box-shadow: 0 10px 24px rgba(25, 61, 52, 0.10);
+}
+
+.shadow-sakan-xl {
+    box-shadow: 0 12px 40px rgba(25, 61, 52, 0.09);
+}
+
+.font-cairo {
+    font-family: 'Cairo', sans-serif;
+}
+
+html[dir="rtl"] body {
+    font-family: "Cairo", sans-serif;
+}
+
+
+/* ===== Global Sleek Custom Scrollbar (Light & Forest Night Dark Mode) ===== */
+
+
+/* Firefox Support */
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(33, 79, 64, 0.35) transparent;
+}
+
+html.dark * {
+    scrollbar-color: rgba(217, 237, 171, 0.28) transparent;
+}
+
+
+/* Chrome, Edge, Safari */
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-button {
+    display: none;
+    /* إخفاء الأسهم المزعجة فوق وتحت */
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: rgba(33, 79, 64, 0.28);
+    border-radius: 9999px;
+    transition: background-color 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(33, 79, 64, 0.6);
+}
+
+
+/* Dark Mode (Forest Night + Lime Accent on Hover) */
+
+html.dark ::-webkit-scrollbar-thumb {
+    background-color: rgba(217, 237, 171, 0.22);
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(217, 237, 171, 0.55);
+}

@@ -1,0 +1,12 @@
+# Project Context: Student Housing Platform (Graduation Project)
+- **Goal:** Web platform connecting out-of-town university students directly with property owners (no brokers), scalable to general real estate later.
+- **Current Phase:** Frontend Development (Pixel-by-Pixel from Figma UI/UX). Backend integration comes later.
+- **Tech Stack:**
+  - Core: React (Vite), React Router DOM
+  - Styling & UI: Tailwind CSS, Shadcn/ui, Lucide React
+  - Data & State: TanStack React Query, Axios, Zustand
+  - Forms & Validation: React Hook Form, Zod
+  - Maps & Media: React Leaflet, Embla Carousel / Swiper
+  - Testing: Vitest + React Testing Library
+- **Architecture:** Feature-based folder structure (`src/features/`, `src/components/ui/`, `src/services/`, `src/hooks/`, `src/lib/`).
+- **Design Rules:** Responsive (Mobile-first), RTL support (if Arabic), clean reusable components, strict adherence to Figma spacing/colors/typography.
